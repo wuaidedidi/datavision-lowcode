@@ -1,0 +1,533 @@
+/* ============================================
+   DataVision 低代码可视化平台 - 全局样式
+   科技感仪表盘主题 (Sci-Fi Dashboard Theme)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* 主色调 - 科技蓝/青 */
+  --dv-primary: #00d4ff;
+  --dv-primary-light: #33dfff;
+  --dv-primary-dark: #0098cc;
+  --dv-primary-glow: rgba(0, 212, 255, 0.25);
+  --dv-accent: #00ffc6;
+  --dv-accent-glow: rgba(0, 255, 198, 0.2);
+  --dv-success: #00e676;
+  --dv-warning: #ffab40;
+  --dv-danger: #ff5252;
+  --dv-info: #7c8da6;
+
+  /* 渐变 */
+  --dv-gradient-primary: linear-gradient(135deg, #00d4ff 0%, #00ffc6 100%);
+  --dv-gradient-border: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 255, 198, 0.2));
+  --dv-gradient-surface: linear-gradient(180deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
+
+  /* 背景色 - 更深的太空感 */
+  --dv-bg-deep: #030810;
+  --dv-bg-dark: #0a1020;
+  --dv-bg-main: #0c1425;
+  --dv-bg-card: #101b30;
+  --dv-bg-hover: rgba(0, 212, 255, 0.08);
+  --dv-bg-active: rgba(0, 212, 255, 0.15);
+
+  /* 文字色 */
+  --dv-text-primary: #e8f0fe;
+  --dv-text-secondary: #8ba3c7;
+  --dv-text-muted: #536a8a;
+
+  /* 边框色 */
+  --dv-border: rgba(0, 212, 255, 0.12);
+  --dv-border-light: rgba(0, 212, 255, 0.06);
+  --dv-border-active: rgba(0, 212, 255, 0.35);
+
+  /* 阴影 */
+  --dv-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --dv-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --dv-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --dv-glow-sm: 0 0 10px rgba(0, 212, 255, 0.15);
+  --dv-glow-md: 0 0 20px rgba(0, 212, 255, 0.2);
+  --dv-glow-lg: 0 0 40px rgba(0, 212, 255, 0.25);
+
+  /* 圆角 */
+  --dv-radius-sm: 4px;
+  --dv-radius-md: 8px;
+  --dv-radius-lg: 12px;
+
+  /* 字体 */
+  --dv-font: 'Inter', 'Microsoft YaHei', -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: var(--dv-font);
+  font-size: 14px;
+  color: var(--dv-text-primary);
+  background-color: var(--dv-bg-deep);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ============================================
+   自定义滚动条 - 发光效果
+   ============================================ */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* ============================================
+   Element Plus 深色主题覆盖 - 科技风
+   ============================================ */
+
+/* 按钮 */
+.el-button {
+  font-family: var(--dv-font);
+  transition: all 0.25s ease;
+  border-color: var(--dv-border) !important;
+}
+
+.el-button:hover {
+  transform: translateY(-1px);
+}
+
+.el-button:active {
+  transform: translateY(0);
+}
+
+.el-button--primary {
+  background: var(--dv-gradient-primary) !important;
+  border: none !important;
+  color: #030810 !important;
+  font-weight: 600 !important;
+}
+
+.el-button--primary:hover {
+  box-shadow: var(--dv-glow-md) !important;
+  opacity: 0.9;
+}
+
+.el-button--text, .el-button.is-text {
+  color: var(--dv-text-secondary) !important;
+}
+
+.el-button--text:hover, .el-button.is-text:hover {
+  color: var(--dv-primary) !important;
+  background: var(--dv-bg-hover) !important;
+}
+
+/* 输入框 - 所有状态 */
+.el-input__wrapper {
+  background-color: var(--dv-bg-dark) !important;
+  border: 1px solid var(--dv-border) !important;
+  box-shadow: none !important;
+  transition: all 0.25s ease;
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--dv-border-active) !important;
+  box-shadow: none !important;
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--dv-primary) !important;
+  box-shadow: 0 0 0 3px var(--dv-primary-glow), var(--dv-glow-sm) !important;
+}
+
+/* 防止失焦后变白 */
+.el-input__wrapper:not(.is-focus) {
+  background-color: var(--dv-bg-dark) !important;
+  box-shadow: none !important;
+}
+
+.el-input__inner {
+  color: var(--dv-text-primary) !important;
+  background: transparent !important;
+}
+
+.el-input__inner::placeholder {
+  color: var(--dv-text-muted) !important;
+}
+
+/* 输入框前后缀图标 */
+.el-input__prefix .el-icon,
+.el-input__suffix .el-icon {
+  color: var(--dv-text-muted) !important;
+}
+
+.el-textarea__inner {
+  background-color: var(--dv-bg-dark) !important;
+  border: 1px solid var(--dv-border) !important;
+  color: var(--dv-text-primary) !important;
+  transition: all 0.25s ease;
+}
+
+.el-textarea__inner:focus {
+  border-color: var(--dv-primary) !important;
+  box-shadow: 0 0 0 3px var(--dv-primary-glow) !important;
+}
+
+/* 自动填充 */
+.el-input__inner:-webkit-autofill,
+.el-input__inner:-webkit-autofill:hover,
+.el-input__inner:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--dv-bg-dark) inset !important;
+  -webkit-text-fill-color: var(--dv-text-primary) !important;
+  caret-color: var(--dv-text-primary) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ============================================
+   Select 下拉框 - 全状态深色覆盖
+   ============================================ */
+.el-select {
+  width: 100% !important;
+}
+
+.el-select--small {
+  width: 100% !important;
+}
+
+/* Select 触发器容器 (Element Plus v2.x 新版) */
+.el-select__wrapper {
+  background-color: var(--dv-bg-dark) !important;
+  border: 1px solid var(--dv-border) !important;
+  box-shadow: none !important;
+  transition: all 0.25s ease;
+}
+
+.el-select__wrapper:hover {
+  border-color: var(--dv-border-active) !important;
+}
+
+.el-select__wrapper.is-focused {
+  border-color: var(--dv-primary) !important;
+  box-shadow: 0 0 0 3px var(--dv-primary-glow) !important;
+}
+
+/* 防止失焦后变白 — 关键修复 */
+.el-select__wrapper:not(.is-focused) {
+  background-color: var(--dv-bg-dark) !important;
+  box-shadow: none !important;
+}
+
+/* Select 选中项文字颜色 */
+.el-select__selected-item {
+  color: var(--dv-text-primary) !important;
+}
+
+.el-select__placeholder {
+  color: var(--dv-text-muted) !important;
+}
+
+.el-select__placeholder.is-transparent {
+  color: var(--dv-text-primary) !important;
+}
+
+.el-select__input {
+  color: var(--dv-text-primary) !important;
+  background: transparent !important;
+}
+
+.el-select__caret,
+.el-select .el-input .el-select__caret {
+  color: var(--dv-text-muted) !important;
+}
+
+/* Select 下拉面板 */
+.el-select-dropdown {
+  background-color: var(--dv-bg-card) !important;
+  border: 1px solid var(--dv-border-active) !important;
+  box-shadow: var(--dv-shadow-lg), var(--dv-glow-sm) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--dv-text-primary) !important;
+  transition: all 0.15s;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background-color: var(--dv-bg-hover) !important;
+  color: var(--dv-primary) !important;
+}
+
+.el-select-dropdown__item.is-hovering {
+  background-color: var(--dv-bg-hover) !important;
+  color: var(--dv-primary) !important;
+}
+
+.el-select-dropdown__item.selected,
+.el-select-dropdown__item.is-selected {
+  color: var(--dv-primary) !important;
+  font-weight: 600;
+}
+
+/* Select 标签 (多选模式) */
+.el-select .el-tag {
+  background-color: var(--dv-bg-hover) !important;
+  border-color: var(--dv-border) !important;
+  color: var(--dv-primary) !important;
+}
+
+/* 对话框 */
+.el-dialog {
+  background-color: var(--dv-bg-card) !important;
+  border: 1px solid var(--dv-border-active) !important;
+  border-radius: var(--dv-radius-lg) !important;
+  box-shadow: var(--dv-shadow-lg), var(--dv-glow-md) !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--dv-border);
+  padding: 18px 24px;
+}
+
+.el-dialog__title {
+  color: var(--dv-text-primary) !important;
+  font-weight: 600;
+}
+
+.el-dialog__body {
+  color: var(--dv-text-primary);
+  padding: 24px;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--dv-border);
+  padding: 14px 24px;
+}
+
+/* 表单标签 */
+.el-form-item__label {
+  color: var(--dv-text-secondary) !important;
+}
+
+/* 标签页 */
+.el-tabs__item {
+  color: var(--dv-text-muted) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.el-tabs__item:hover {
+  color: var(--dv-text-secondary) !important;
+}
+
+.el-tabs__item.is-active {
+  color: var(--dv-primary) !important;
+  text-shadow: 0 0 10px var(--dv-primary-glow);
+}
+
+.el-tabs__active-bar {
+  background: var(--dv-gradient-primary) !important;
+  height: 2px !important;
+  box-shadow: 0 1px 8px var(--dv-primary-glow);
+}
+
+.el-tabs__nav-wrap::after {
+  background-color: var(--dv-border) !important;
+}
+
+/* 折叠面板 */
+.el-collapse {
+  border-color: var(--dv-border) !important;
+}
+
+.el-collapse-item__header {
+  background-color: transparent !important;
+  color: var(--dv-text-primary) !important;
+  border-color: var(--dv-border) !important;
+  font-weight: 500;
+}
+
+.el-collapse-item__wrap {
+  background-color: transparent !important;
+  border-color: var(--dv-border) !important;
+}
+
+.el-collapse-item__content {
+  color: var(--dv-text-primary);
+}
+
+/* 颜色选择器 */
+.el-color-picker__trigger {
+  border-color: var(--dv-border) !important;
+  border-radius: 4px;
+}
+
+/* 消息提示 */
+.el-message {
+  border-radius: var(--dv-radius-md) !important;
+  background: var(--dv-bg-card) !important;
+  border-color: var(--dv-border-active) !important;
+  box-shadow: var(--dv-glow-md) !important;
+}
+
+/* 弹出框 */
+.el-popover {
+  background-color: var(--dv-bg-card) !important;
+  border-color: var(--dv-border-active) !important;
+  box-shadow: var(--dv-shadow-lg), var(--dv-glow-sm) !important;
+}
+
+/* Slider */
+.el-slider__runway {
+  background-color: rgba(0, 212, 255, 0.1) !important;
+}
+
+.el-slider__bar {
+  background: var(--dv-gradient-primary) !important;
+}
+
+.el-slider__button {
+  border-color: var(--dv-primary) !important;
+  background: var(--dv-bg-card) !important;
+  box-shadow: 0 0 6px var(--dv-primary-glow) !important;
+}
+
+/* 开关 */
+.el-switch__core {
+  border: none !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background: var(--dv-gradient-primary) !important;
+  box-shadow: var(--dv-glow-sm) !important;
+}
+
+/* 数字输入 */
+.el-input-number .el-input__wrapper {
+  padding-left: 42px !important;
+  padding-right: 42px !important;
+}
+
+.el-input-number__decrease,
+.el-input-number__increase {
+  background: transparent !important;
+  border-color: var(--dv-border) !important;
+  color: var(--dv-text-secondary) !important;
+}
+
+.el-input-number__decrease:hover,
+.el-input-number__increase:hover {
+  color: var(--dv-primary) !important;
+}
+
+/* 单选按钮组 */
+.el-radio-button__inner {
+  background: var(--dv-bg-dark) !important;
+  border-color: var(--dv-border) !important;
+  color: var(--dv-text-secondary) !important;
+  transition: all 0.2s;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--dv-gradient-primary) !important;
+  border-color: transparent !important;
+  color: #030810 !important;
+  box-shadow: var(--dv-glow-sm) !important;
+  font-weight: 600;
+}
+
+/* Tooltip */
+.el-popper.is-dark {
+  background: var(--dv-bg-card) !important;
+  border: 1px solid var(--dv-border-active) !important;
+  box-shadow: var(--dv-glow-sm) !important;
+}
+
+/* Dropdown */
+.el-dropdown-menu {
+  background-color: var(--dv-bg-card) !important;
+  border: 1px solid var(--dv-border-active) !important;
+  box-shadow: var(--dv-shadow-lg), var(--dv-glow-sm) !important;
+}
+
+.el-dropdown-menu__item {
+  color: var(--dv-text-primary) !important;
+  transition: all 0.15s;
+}
+
+.el-dropdown-menu__item:hover {
+  background-color: var(--dv-bg-hover) !important;
+  color: var(--dv-primary) !important;
+}
+
+/* MessageBox */
+.el-message-box {
+  background: var(--dv-bg-card) !important;
+  border: 1px solid var(--dv-border-active) !important;
+  box-shadow: var(--dv-shadow-lg), var(--dv-glow-md) !important;
+}
+
+.el-message-box__title {
+  color: var(--dv-text-primary) !important;
+}
+
+.el-message-box__message {
+  color: var(--dv-text-secondary) !important;
+}
+
+/* ============================================
+   通用动画
+   ============================================ */
+
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active, .slide-leave-active {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+.slide-leave-to {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+/* 呼吸动画 */
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* 扫描线动画 */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* 脉冲发光 */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px var(--dv-primary-glow); }
+  50% { box-shadow: 0 0 15px var(--dv-primary-glow), 0 0 30px rgba(0, 212, 255, 0.1); }
+}
